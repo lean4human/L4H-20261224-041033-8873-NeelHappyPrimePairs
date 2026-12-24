@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d6b05af8949366f77200ada621821dc48afb4d47bf11a14c373ab82397df799b",
-      "source": {
-        "revision": "56c8b8104a1489846b1a7879592ecb93f624f6ee",
-        "path": "README.md",
-        "sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042",
-        "authors": [
-          "Harry E. Neel"
-        ],
-        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five through seven, infinitude of the smaller members of the specified pairs.",
-        "prior_credit": "Harry E. Neel proposed the conjecture in A396234. Sean A. Irvine edited its wording. Amiram Eldar noted the shift to the companion list. The Open Math Agents contributors gblacher2 and mradon1337 recorded the two equivalent statements."
-      },
       "reading": {
         "en": {
           "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nAre there infinitely many such pairs? Equivalently, can their smaller members $p$ be arbitrarily large?\n\nFor example, $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$.",
@@ -35,7 +23,43 @@
           "title": "相差六且首次迭代值均为素数的相邻快乐素数对有无穷多组吗？",
           "value": "猜想要求在任意大的范围外仍能同时满足素数间隔条件和四项数位检验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The lower prime determines its partner. Unboundedness in the natural numbers is equivalent to infinitely many starts. Adding six gives the companion list without changing infinitude.",
+        "correspondence": {
+          "conclusion": "A qualifying smaller prime strictly above it.",
+          "correspondence": "The digit list is decimal. Squaring and adding ignores its order. Each endpoint has its own existential iterate. Both first images must be prime. Excluding every prime strictly inside the gap enforces adjacency. The lower prime determines its partner. Unboundedness in the natural numbers is equivalent to infinitely many starts. Adding six gives the companion list without changing infinitude.",
+          "definitions": "No prime may lie strictly between the endpoints. The two iteration counts may differ. Only the first images must be prime among the iterates after the starting values.",
+          "hypotheses": "Any natural bound.",
+          "reviewer": "site-review-O-utiMHNgC-KNlF5OUhd7M-9wiDG9QOaaXXFGsTD_5Q",
+          "scope": "The lower prime determines its partner. Unboundedness in the natural numbers is equivalent to infinitely many starts. Adding six gives the companion list without changing infinitude.",
+          "source_statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nAre there infinitely many such pairs? Equivalently, can their smaller members $p$ be arbitrarily large?\n\nFor example, $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$."
+        },
+        "dependencies": "Decimal digits, list sum, primality, iteration and the natural order.",
+        "domains": "No prime may lie strictly between the endpoints. The two iteration counts may differ. Only the first images must be prime among the iterates after the starting values.",
+        "evidence": {
+          "audit_sha256": "93af549618262914d8fdaa7dd6f80504ffe63a102cad4befeb02df34cb1b4bdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b3fbf4e75f270e908d82ed32ae0e67a6cf1568b6eb354f76998d98c0356d139"
+        },
+        "nonvacuity": "The pair beginning at 2333 meets every condition.",
+        "preparer": "site-publication-56c8b8104a1489846b1a7879592ecb93f624f6ee",
+        "reviewer": "site-review-O-utiMHNgC-KNlF5OUhd7M-9wiDG9QOaaXXFGsTD_5Q",
+        "source_sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042",
+        "target_digest": "d6b05af8949366f77200ada621821dc48afb4d47bf11a14c373ab82397df799b"
+      },
+      "source": {
+        "authors": [
+          "Harry E. Neel"
+        ],
+        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five through seven, infinitude of the smaller members of the specified pairs.",
+        "path": "README.md",
+        "prior_credit": "Harry E. Neel proposed the conjecture in A396234. Sean A. Irvine edited its wording. Amiram Eldar noted the shift to the companion list. The Open Math Agents contributors gblacher2 and mradon1337 recorded the two equivalent statements.",
+        "revision": "56c8b8104a1489846b1a7879592ecb93f624f6ee",
+        "sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042"
+      },
+      "state": "ready",
+      "target_digest": "d6b05af8949366f77200ada621821dc48afb4d47bf11a14c373ab82397df799b"
     }
   }
 }

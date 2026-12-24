@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero digits add zero, as the second endpoint's intermediate image one hundred three demonstrates.",
+      "clause": "decimal",
+      "conclusion": "Each input is evaluated on its actual decimal digits in any order because the sum is commutative.",
+      "definitions": "Digits use radix ten, which agrees with the source wording and IntegerDigits in the program.",
+      "dependencies": "The routine uses Mathlib natural digits with explicit radix and ordinary list operations.",
+      "hypotheses": "The prime inputs are positive, while totality of the digit routine also covers zero.",
+      "nonvacuity": "The exact first input two thousand three hundred thirty-three has four digits and the digit step is thirty-one.",
+      "quantifiers": "Every input to a digit step is a natural number, including each intermediate iterate.",
+      "scope_and_credit": "Line five in the fixed Neel edition uses decimal squares and line fourteen fixes the computational radix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is fixed under the operation, and a zero digit contributes nothing to the sum.",
+      "clause": "square",
+      "conclusion": "Repeated digits contribute repeatedly, as each of the three threes contributes nine in the first input.",
+      "definitions": "Mapping the squaring function over the digits and summing yields the exact stated digit square sum.",
+      "dependencies": "List summation needs no ordering assumption and preserves multiplicities of equal digits.",
+      "hypotheses": "Each digit is in the usual decimal digit range, including zero where it occurs.",
+      "nonvacuity": "The independent replay obtains thirty-one and one hundred three as the first two endpoint images.",
+      "quantifiers": "The same squaring rule applies separately to every decimal digit occurrence.",
+      "scope_and_credit": "Line ten of the fixed edition explicitly checks the two first square sums digit by digit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero iterations can witness one alone, but primality excludes that endpoint from the pair.",
+      "clause": "orbit",
+      "conclusion": "A prime endpoint reaching one is happy even if its intermediate values after the first are composite.",
+      "definitions": "Function iteration uses repeated digit-square sums, including the identity zero iterate.",
+      "dependencies": "For the independent test, deterministic iteration repeats forever once a value has recurred without hitting one.",
+      "hypotheses": "Happiness asks only whether one eventually occurs, with no maximum number of steps.",
+      "nonvacuity": "The first endpoint thirty-one after one step reaches ten and then one, as independently replayed.",
+      "quantifiers": "Happiness quantifies over one natural iteration count for each tested input.",
+      "scope_and_credit": "The eventual-hit interpretation is the exact requirement stated in line five of the fixed edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first example the two displayed primes differ by six, as does the excluded example.",
+      "clause": "gap",
+      "conclusion": "A pair cannot qualify from a prime smaller member alone, even when all its digit tests pass.",
+      "definitions": "The two endpoint primality tests use the ordinary natural prime predicate on each endpoint.",
+      "dependencies": "Adding six determines one endpoint per start, so starts and candidate pairs correspond injectively.",
+      "hypotheses": "The fixed positive gap places the larger endpoint strictly after the smaller endpoint.",
+      "nonvacuity": "Separate trial division verifies both endpoint primes in the first pair and the excluded pair.",
+      "quantifiers": "For each chosen smaller natural number the larger endpoint is determined by adding six.",
+      "scope_and_credit": "The first clause of Neel's line five explicitly identifies p and p plus six as the two endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first and the excluded examples I tested every one of the five intervening integers directly.",
+      "clause": "adjacent",
+      "conclusion": "The exclusion uses both strict comparisons, preserving exactly consecutive primes six apart.",
+      "definitions": "Consecutiveness means there exists no intermediate prime, independently of any digit tests.",
+      "dependencies": "A sorted list of all primes gives the same adjacency check as explicit testing of the gap.",
+      "hypotheses": "The endpoints themselves remain subject to the separate prime conjunction.",
+      "nonvacuity": "The actual list contains the first pair because no intervening number passes trial division.",
+      "quantifiers": "Every natural number strictly between the fixed endpoints is tested by the exclusion.",
+      "scope_and_credit": "Lines five and thirteen distinguish consecutive pairs from endpoints of a three-prime pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded example is happy at the lower endpoint while its upper endpoint enters a cycle outside one.",
+      "clause": "both",
+      "conclusion": "Every returned start must pass both happiness checks in addition to the other prime requirements.",
+      "definitions": "The two happiness predicates are joined by conjunction, while the orbit operation stays the same.",
+      "dependencies": "The independent deterministic-orbit check keeps the two starting values separate.",
+      "hypotheses": "Endpoint primality and a gap of six do not imply either of the two happiness predicates.",
+      "nonvacuity": "Both endpoint orbits in the first confirmed pair reach one in three steps.",
+      "quantifiers": "Each endpoint has its own existential iteration count; their counts need not be equal.",
+      "scope_and_credit": "The exact clarification in the source line eleven explicitly requires happiness at each endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first image of one would fail its prime test and a second image of ten is allowed.",
+      "clause": "images",
+      "conclusion": "Both first outputs must be prime and each endpoint must still eventually reach one.",
+      "definitions": "The two arguments to primality are the digit-step outputs, rather than the original primes.",
+      "dependencies": "The finite replay sieves the first images separately from the endpoint check and computes each orbit.",
+      "hypotheses": "No primality requirement is placed on later intermediate values beyond the first image.",
+      "nonvacuity": "The first pair gives prime first images thirty-one and one hundred three, then ten on each orbit.",
+      "quantifiers": "There is a first-image primality test for each endpoint of every candidate pair.",
+      "scope_and_credit": "Both images being prime is explicit in line five and reinforced by the example in line eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite replay ends at the fifty-thousandth prime and gives no guarantee above that endpoint.",
+      "clause": "infinite",
+      "conclusion": "Arbitrarily large smaller endpoints are equivalent to infinitely many distinct qualifying pairs.",
+      "definitions": "An infinite subset of the natural numbers is unbounded because every bounded initial interval is finite.",
+      "dependencies": "The equivalence with the companion sequence follows from the injective shift by six at every endpoint.",
+      "hypotheses": "The qualifying predicate retains both endpoint prime, adjacency, orbit, and first-image requirements.",
+      "nonvacuity": "The first qualifying smaller endpoint is two thousand three hundred thirty-three, verifying the predicate is inhabited.",
+      "quantifiers": "Every natural bound must have a strictly larger qualifying smaller endpoint.",
+      "scope_and_credit": "Neel explicitly conjectures infinitude in line seven; the prior Lean statements retain placeholders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b3fbf4e75f270e908d82ed32ae0e67a6cf1568b6eb354f76998d98c0356d139",
+  "repository": "lean4human/L4H-20261224-041033-8873-NeelHappyPrimePairs",
+  "reviewer_operation": "site-review-O-utiMHNgC-KNlF5OUhd7M-9wiDG9QOaaXXFGsTD_5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target explicitly requires a pair start above each natural bound. Its predicate checks both primes, gap six with no intervening prime, eventual arrival at one for both endpoints and both prime first images. The fixed edition conjectures infinitude of the smaller-member sequence; the companion shift by six is injective. The matched prior Lean declarations are conjecture statements with proof placeholders.",
+  "source_digest": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042",
+  "target_id": "proposition"
+}
