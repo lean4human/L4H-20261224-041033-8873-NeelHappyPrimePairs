@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "squares of their digits",
+      "id": "decimal",
+      "lean_fragment": "Nat.digits 10 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sums of the squares",
+      "id": "square",
+      "lean_fragment": "map (fun x => x ^ 2)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eventually reach a value of 1",
+      "id": "orbit",
+      "lean_fragment": "∃ k : ℕ, neelStep^[k] n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p, p+6",
+      "id": "gap",
+      "lean_fragment": "p.Prime ∧ (p + 6).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive primes",
+      "id": "adjacent",
+      "lean_fragment": "∀ t : ℕ, p < t → t < p + 6 → ¬ t.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both primes eventually reach",
+      "id": "both",
+      "lean_fragment": "neelHappy p ∧ neelHappy (p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first iteration of both terms are also prime",
+      "id": "images",
+      "lean_fragment": "(neelStep p).Prime ∧ (neelStep (p + 6)).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an infinite number of terms",
+      "id": "infinite",
+      "lean_fragment": "∀ B : ℕ, ∃ p : ℕ, B < p ∧ neelPair p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-56c8b8104a1489846b1a7879592ecb93f624f6ee",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for arbitrarily large examples satisfying the gap condition and all four digit tests together.",
+      "credit": "Harry E. Neel proposed the conjecture in A396234. Sean A. Irvine edited its wording. Amiram Eldar noted the shift to the companion list. The Open Math Agents contributors gblacher2 and mradon1337 recorded the two equivalent statements.",
+      "motivation": "A gap of six can contain an intervening prime. Even with an empty gap, both digit orbits must pass the tests.",
+      "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nAre there infinitely many such pairs? Equivalently, can their smaller members $p$ be arbitrarily large?\n\nFor example, $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$.",
+      "title": "Are there infinitely many pairs of consecutive happy primes six apart whose first iterates are prime?"
+    },
+    "zh": {
+      "contribution": "猜想要求在任意大的范围外仍能同时满足素数间隔条件和四项数位检验。",
+      "credit": "Harry E. Neel 在 A396234 中提出猜想，Sean A. Irvine 修订了措辞。Amiram Eldar 指出伴随数列的平移关系。Open Math Agents 的 gblacher2 和 mradon1337 分别登记了两种等价表述。",
+      "motivation": "相差六的两个素数之间可能还有素数。即使中间没有素数，也要同时检查两条数位迭代轨道。",
+      "statement": "记 $S(n)$ 为正整数 $n$ 的十进制各位数字的平方和。若反复施行 $S$ 能到达 $1$，就称 $n$ 为快乐数。考虑一对相邻素数 $p$ 和 $p+6$，要求两者都是快乐数，且 $S(p)$ 和 $S(p+6)$ 也都是素数。\n\n这样的素数对是否有无穷多组？换句话说，较小的素数 $p$ 能否任意大？\n\n例如，$2333\\to31\\to10\\to1$，$2339\\to103\\to10\\to1$。",
+      "title": "相差六且首次迭代值均为素数的相邻快乐素数对有无穷多组吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-041033-8873-NeelHappyPrimePairs",
+  "review_scope": {
+    "boundary_cases": "The lower prime determines its partner. Unboundedness in the natural numbers is equivalent to infinitely many starts. Adding six gives the companion list without changing infinitude.",
+    "correspondence": {
+      "conclusion": "A qualifying smaller prime strictly above it.",
+      "correspondence": "The digit list is decimal. Squaring and adding ignores its order. Each endpoint has its own existential iterate. Both first images must be prime. Excluding every prime strictly inside the gap enforces adjacency. The lower prime determines its partner. Unboundedness in the natural numbers is equivalent to infinitely many starts. Adding six gives the companion list without changing infinitude.",
+      "definitions": "No prime may lie strictly between the endpoints. The two iteration counts may differ. Only the first images must be prime among the iterates after the starting values.",
+      "hypotheses": "Any natural bound.",
+      "reviewer": "site-review-O-utiMHNgC-KNlF5OUhd7M-9wiDG9QOaaXXFGsTD_5Q",
+      "scope": "The lower prime determines its partner. Unboundedness in the natural numbers is equivalent to infinitely many starts. Adding six gives the companion list without changing infinitude.",
+      "source_statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nAre there infinitely many such pairs? Equivalently, can their smaller members $p$ be arbitrarily large?\n\nFor example, $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$."
+    },
+    "dependencies": "Decimal digits, list sum, primality, iteration and the natural order.",
+    "domains": "No prime may lie strictly between the endpoints. The two iteration counts may differ. Only the first images must be prime among the iterates after the starting values.",
+    "nonvacuity": "The pair beginning at 2333 meets every condition.",
+    "preparer": "site-publication-56c8b8104a1489846b1a7879592ecb93f624f6ee",
+    "reviewer": "site-review-O-utiMHNgC-KNlF5OUhd7M-9wiDG9QOaaXXFGsTD_5Q",
+    "source_sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042",
+    "target_digest": "d6b05af8949366f77200ada621821dc48afb4d47bf11a14c373ab82397df799b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harry E. Neel"
+    ],
+    "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five through seven, infinitude of the smaller members of the specified pairs.",
+    "path": "README.md",
+    "prior_credit": "Harry E. Neel proposed the conjecture in A396234. Sean A. Irvine edited its wording. Amiram Eldar noted the shift to the companion list. The Open Math Agents contributors gblacher2 and mradon1337 recorded the two equivalent statements.",
+    "revision": "56c8b8104a1489846b1a7879592ecb93f624f6ee",
+    "sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042"
+  },
+  "source_digest": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042",
+  "sources": {
+    "README.md": {
+      "sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Logic.Function.Iterate\n\ndef neelStep (n : ℕ) : ℕ := ((Nat.digits 10 n).map (fun x => x ^ 2)).sum\n\ndef neelHappy (n : ℕ) : Prop := ∃ k : ℕ, neelStep^[k] n = 1\n\ndef neelPair (p : ℕ) : Prop :=\n  p.Prime ∧ (p + 6).Prime ∧ (∀ t : ℕ, p < t → t < p + 6 → ¬ t.Prime) ∧\n  neelHappy p ∧ neelHappy (p + 6) ∧ (neelStep p).Prime ∧ (neelStep (p + 6)).Prime\n\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ p : ℕ, B < p ∧ neelPair p\n",
+    "state": "preparing",
+    "target_digest": "d6b05af8949366f77200ada621821dc48afb4d47bf11a14c373ab82397df799b"
+  },
+  "target_id": "proposition"
+}
