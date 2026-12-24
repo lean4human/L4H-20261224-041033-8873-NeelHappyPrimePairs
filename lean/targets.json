@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-041033-8873-NeelHappyPrimePairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d6b05af8949366f77200ada621821dc48afb4d47bf11a14c373ab82397df799b",
+      "source": {
+        "revision": "56c8b8104a1489846b1a7879592ecb93f624f6ee",
+        "path": "README.md",
+        "sha256": "b9590b914eea73c5917fb301b3e6e13058e310a48e28281af2773289113a9042",
+        "authors": [
+          "Harry E. Neel"
+        ],
+        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines five through seven, infinitude of the smaller members of the specified pairs.",
+        "prior_credit": "Harry E. Neel proposed the conjecture in A396234. Sean A. Irvine edited its wording. Amiram Eldar noted the shift to the companion list. The Open Math Agents contributors gblacher2 and mradon1337 recorded the two equivalent statements."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nAre there infinitely many such pairs? Equivalently, can their smaller members $p$ be arbitrarily large?\n\nFor example, $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$.",
+          "title": "Are there infinitely many pairs of consecutive happy primes six apart whose first iterates are prime?",
+          "value": "The conjecture asks for arbitrarily large examples satisfying the gap condition and all four digit tests together."
+        },
+        "zh": {
+          "statement": "记 $S(n)$ 为正整数 $n$ 的十进制各位数字的平方和。若反复施行 $S$ 能到达 $1$，就称 $n$ 为快乐数。考虑一对相邻素数 $p$ 和 $p+6$，要求两者都是快乐数，且 $S(p)$ 和 $S(p+6)$ 也都是素数。\n\n这样的素数对是否有无穷多组？换句话说，较小的素数 $p$ 能否任意大？\n\n例如，$2333\\to31\\to10\\to1$，$2339\\to103\\to10\\to1$。",
+          "title": "相差六且首次迭代值均为素数的相邻快乐素数对有无穷多组吗？",
+          "value": "猜想要求在任意大的范围外仍能同时满足素数间隔条件和四项数位检验。"
+        }
+      }
+    }
+  }
 }
